@@ -1,0 +1,176 @@
+/* Custom Styles for J-Alert Disaster System */
+
+/* Map container styling */
+.leaflet-container {
+    font-family: inherit;
+}
+
+/* Custom popup styling */
+.leaflet-popup-content-wrapper {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.leaflet-popup-content {
+    margin: 16px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Alert animations */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+    20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+.alert-shake {
+    animation: shake 0.5s infinite;
+}
+
+@keyframes pulse-red {
+    0%, 100% { 
+        background-color: rgb(220, 38, 38); 
+        transform: scale(1);
+    }
+    50% { 
+        background-color: rgb(153, 27, 27); 
+        transform: scale(1.02);
+    }
+}
+
+.alert-pulse {
+    animation: pulse-red 1s infinite;
+}
+
+/* Loading spinner */
+.spinner {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    #map {
+        height: 300px;
+    }
+    
+    .grid.md\\:grid-cols-4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .grid.md\\:grid-cols-2 {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Wave canvas container */
+#wave-canvas {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border: 2px solid rgba(59, 130, 246, 0.3);
+}
+
+/* Custom scrollbar for modal */
+.disaster-info-window::-webkit-scrollbar {
+    width: 6px;
+}
+
+.disaster-info-window::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+.disaster-info-window::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 3px;
+}
+
+.disaster-info-window::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* Notification styles */
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: white;
+    padding: 16px 24px;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    transform: translateX(400px);
+    transition: transform 0.3s ease-out;
+}
+
+.notification.show {
+    transform: translateX(0);
+}
+
+/* Chart container */
+#stats-chart {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Earthquake intensity colors */
+.intensity-1 { color: #0080FF; }
+.intensity-2 { color: #00FF00; }
+.intensity-3 { color: #FFFF00; }
+.intensity-4 { color: #FF6600; }
+.intensity-5 { color: #FF0000; }
+.intensity-6 { color: #8B0000; }
+
+/* Layer control styling */
+input[type="checkbox"] {
+    accent-color: #3b82f6;
+}
+
+/* Hover effects */
+.hover-lift:hover {
+    transform: translateY(-2px);
+    transition: transform 0.2s ease-out;
+}
+
+/* Gradient text */
+.gradient-text {
+    background: linear-gradient(135deg, #3b82f6, #1e40af);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Emergency button styling */
+.emergency-btn {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    border: none;
+    color: white;
+    font-weight: bold;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    transition: all 0.2s ease-out;
+}
+
+.emergency-btn:hover {
+    background: linear-gradient(135deg, #dc2626, #b91c1c);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 8px -1px rgba(0, 0, 0, 0.2);
+}
+
+.emergency-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px -1px rgba(0, 0, 0, 0.1);
+}
